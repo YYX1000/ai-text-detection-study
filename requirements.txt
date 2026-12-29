@@ -1,0 +1,10 @@
+# 依赖在 G0 门禁通过后按最终检测器名单锁定版本
+torch
+transformers
+numpy
+pandas
+scikit-learn
+matplotlib
+sentence-transformers   # S3 语义相似度过滤（阈值 0.7）
+datasets                # HC3 / HelloSimpleAI 公开数据集加载
+# TODO(G0): 按选定检测器补充（openai / accelerate / nltk 等）

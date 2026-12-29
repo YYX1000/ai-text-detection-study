@@ -1,0 +1,5 @@
+strength,avg_tokens,tpr,n_trials
+original,158,1.0,400
+75% mix,156,1.0,400
+50% mix,155,0.9,400
+25% mix,153,0.05,400

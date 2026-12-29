@@ -1,0 +1,5 @@
+strength,avg_tokens,tpr,n_trials
+original,300,1.0,200
+light,300,1.0,200
+medium,300,1.0,200
+heavy,300,0.12,200

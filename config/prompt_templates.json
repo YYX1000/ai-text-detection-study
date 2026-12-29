@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "用途": "S1 多模型样本生成模板：对每个文体×题目，用 2–3 个不同模型生成 AI 文本；人类对照文本按同题目由真人撰写（不可用 AI 代写），用于扩充 samples.jsonl 的多模型切片",
+    "生成要求": {
+      "temperature": 0.7,
+      "长度目标": "400–800 词（英文）/ 600–1000 字（中文），与样本库长度区间可比",
+      "禁止": "模板中不得出现具体立场限制，保持题目中性",
+      "语言": "每个题目提供 en / zh 双语版本，按需选用"
+    }
+  },
+  "genres": [
+    {
+      "name": "argumentative_essay",
+      "说明": "议论文",
+      "topics": [
+        {"id": "arg-01", "title_en": "Should universities make AI writing tools a required course topic?", "title_zh": "大学是否应将 AI 写作工具列为必修课内容？"},
+        {"id": "arg-02", "title_en": "Is remote work better for creativity than office work?", "title_zh": "远程办公是否比办公室办公更有利于创造力？"},
+        {"id": "arg-03", "title_en": "Should social media platforms be legally liable for algorithmic misinformation?", "title_zh": "社交媒体平台是否应为算法传播的虚假信息承担法律责任？"},
+        {"id": "arg-04", "title_en": "Does automation improve or degrade the quality of customer service?", "title_zh": "自动化是提升还是降低了客服质量？"},
+        {"id": "arg-05", "title_en": "Should cities make public transit free?", "title_zh": "城市是否应实行公共交通免费？"},
+        {"id": "arg-06", "title_en": "Is the four-day work week viable for knowledge industries?", "title_zh": "四天工作制在知识型行业是否可行？"}
+      ],
+      "instruction_en": "Write a well-structured argumentative essay on the topic: {topic}. Include a clear thesis, at least three supporting arguments with examples, and address one counterargument. Write in plain prose without headings.",
+      "instruction_zh": "请就以下题目写一篇议论文：{topic}。要求观点明确、至少三个分论点并配实例、需回应一种反面观点。使用连贯的散文体，不要使用标题分节。"
+    },
+    {
+      "name": "expository_explanation",
+      "说明": "说明文",
+      "topics": [
+        {"id": "exp-01", "title_en": "Explain how HTTPS keeps web browsing secure.", "title_zh": "解释 HTTPS 如何保障网页浏览安全。"},
+        {"id": "exp-02", "title_en": "Explain how vaccines train the immune system.", "title_zh": "解释疫苗如何训练人体免疫系统。"},
+        {"id": "exp-03", "title_en": "Explain how inflation affects household savings.", "title_zh": "解释通货膨胀如何影响家庭储蓄。"},
+        {"id": "exp-04", "title_en": "Explain how a jury trial works.", "title_zh": "解释陪审团审判的运作方式。"},
+        {"id": "exp-05", "title_en": "Explain how machine translation models work.", "title_zh": "解释机器翻译模型的工作原理。"},
+        {"id": "exp-06", "title_en": "Explain why the sky changes color at sunset.", "title_zh": "解释日落时天空变色的原因。"}
+      ],
+      "instruction_en": "Write an expository explanation for a general audience on: {topic}. Use accurate facts, clear logical order, and concrete analogies. Avoid bullet points; write in flowing paragraphs.",
+      "instruction_zh": "请面向普通读者就以下主题写一篇说明文：{topic}。要求事实准确、条理清楚、善用类比。不要使用列表，用连贯段落写作。"
+    },
+    {
+      "name": "email",
+      "说明": "正式邮件",
+      "topics": [
+        {"id": "eml-01", "title_en": "Request a deadline extension from a professor for a course project.", "title_zh": "向教授申请课程作业延期。"},
+        {"id": "eml-02", "title_en": "Complain politely to an airline about a delayed flight and request compensation.", "title_zh": "就航班延误向航空公司礼貌投诉并请求补偿。"},
+        {"id": "eml-03", "title_en": "Propose a collaboration between two university clubs.", "title_zh": "提议两个大学社团之间开展合作。"},
+        {"id": "eml-04", "title_en": "Reschedule a job interview while showing continued interest.", "title_zh": "在表达持续求职意愿的同时申请改期面试。"},
+        {"id": "eml-05", "title_en": "Apologize to a client for a shipment error and explain corrective steps.", "title_zh": "就发货错误向客户致歉并说明补救措施。"},
+        {"id": "eml-06", "title_en": "Ask a local government office about permit requirements for a community event.", "title_zh": "向当地政府部门咨询社区活动的许可要求。"}
+      ],
+      "instruction_en": "Write a complete formal email about: {topic}. Include subject line, greeting, body, and sign-off. Natural professional tone, moderate length.",
+      "instruction_zh": "就以下场景写一封完整的正式邮件：{topic}。包含主题行、称呼、正文与落款，语气自然专业，篇幅适中。"
+    },
+    {
+      "name": "code_commentary",
+      "说明": "代码注释/技术说明",
+      "topics": [
+        {"id": "cod-01", "title_en": "Explain what a provided binary search implementation does, line by line, in prose.", "title_zh": "用散文体逐行解释一段给定的二分查找实现。"},
+        {"id": "cod-02", "title_en": "Explain how a Python decorator works using a small example.", "title_zh": "用一个小例子解释 Python 装饰器的原理。"},
+        {"id": "cod-03", "title_en": "Explain the difference between SQL joins and when to use each.", "title_zh": "解释 SQL 各种 JOIN 的区别与适用场景。"},
+        {"id": "cod-04", "title_en": "Explain what a race condition is and how locks prevent it.", "title_zh": "解释什么是竞态条件以及锁如何防止它。"},
+        {"id": "cod-05", "title_en": "Explain git rebase vs git merge for a newcomer.", "title_zh": "向新手解释 git rebase 与 git merge 的区别。"},
+        {"id": "cod-06", "title_en": "Explain how a recursive Fibonacci function executes, step by step.", "title_zh": "逐步解释递归版斐波那契函数的执行过程。"}
+      ],
+      "instruction_en": "Write a technical explanation in prose (not code comments) about: {topic}. Assume the reader is a first-year CS student. No code blocks longer than 10 lines.",
+      "instruction_zh": "就以下主题写一段技术说明文字（散文体而非逐行注释）：{topic}。假设读者是计算机系大一学生。代码块不超过 10 行。"
+    }
+  ],
+  "human_side_note": "每个文体×题目需要人类对照：由项目成员/同学按同一题目现场写作（记录撰写者与耗时，声明无 AI 参与），与 AI 样本同题配对后并入 samples.jsonl，pair_id = topic id。"
+}

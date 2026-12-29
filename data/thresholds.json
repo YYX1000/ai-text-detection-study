@@ -1,0 +1,81 @@
+{
+  "demo": {
+    "threshold": 0.739524,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.3295
+  },
+  "gltr_lite": {
+    "threshold": 0.9325830117815873,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.8295,
+    "w": [
+      2.147282432846012,
+      2.0339468116644603,
+      2.1775209468176304
+    ],
+    "b": -1.2591929211039967,
+    "mu": [
+      0.07524868509393524,
+      0.009109582148746333,
+      -2.9240617887540297
+    ],
+    "sd": [
+      0.010754399257803688,
+      0.0006005552728030255,
+      0.7948811716704235
+    ]
+  },
+  "ppl_baseline": {
+    "threshold": -2.402069091796875,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.8068
+  },
+  "binoculars_lite": {
+    "threshold": -0.5191872676933874,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.0114
+  },
+  "hc3": {
+    "threshold": 0.4818432033061981,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 1.0
+  },
+  "mage": {
+    "threshold": 0.9999871253967285,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.8295
+  },
+  "openai": {
+    "threshold": 0.9996893405914307,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.6932
+  },
+  "radar": {
+    "threshold": 0.9988152980804443,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.0341
+  },
+  "fast_detect_gpt": {
+    "threshold": 2.9581079483032227,
+    "fpr_target": 0.01,
+    "n_human": 88,
+    "n_ai": 88,
+    "calibrated_tpr_at_threshold": 0.9318
+  }
+}

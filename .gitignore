@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.log
+.DS_Store
+models/
+# HC3 原始全集（73 MB，按 data/SOURCES.md 不重新分发原始全集，仅提交抽样子集；获取方式见 data/SOURCES.md / survey/smoke_test.md）
+data/raw/all.jsonl

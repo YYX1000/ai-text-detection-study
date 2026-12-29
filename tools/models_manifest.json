@@ -1,0 +1,330 @@
+{
+  "_note": "本地权重清单（models/ 不入库）。全部文件 sha256 于 2026-12-29 计算；权重文件的 sha256 已与 ModelScope/HF 官方元数据核对一致（RADAR/MAGE 来自 hf-mirror，与 HF LFS oid 一致）。下载后必须逐文件校验 sha256。",
+  "models": [
+    {
+      "dir": "roberta-base-openai-detector",
+      "source": "modelscope",
+      "repo": "openai-community/roberta-base-openai-detector",
+      "files": [
+        {
+          "name": "config.json",
+          "remote": "config.json",
+          "size": 624,
+          "sha256": "bd2b40605e167659786107548562d94a87a3cb50c084ccc386d7177ccfb1d268"
+        },
+        {
+          "name": "merges.txt",
+          "remote": "merges.txt",
+          "size": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "name": "model.safetensors",
+          "remote": "model.safetensors",
+          "size": 500975390,
+          "sha256": "3abd6d2b005f5876b945cb5b68ddde04f6e28fbd9c5d6dc5adfb06ba647e0546"
+        },
+        {
+          "name": "tokenizer.json",
+          "remote": "tokenizer.json",
+          "size": 1355863,
+          "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "remote": "tokenizer_config.json",
+          "size": 25,
+          "sha256": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce"
+        },
+        {
+          "name": "vocab.json",
+          "remote": "vocab.json",
+          "size": 898823,
+          "sha256": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+        }
+      ]
+    },
+    {
+      "dir": "chatgpt-detector-roberta",
+      "source": "modelscope",
+      "repo": "kylez97/chatgpt_detector_roberta",
+      "files": [
+        {
+          "name": "config.json",
+          "remote": "chatgpt-detector-roberta/config.json",
+          "size": 858,
+          "sha256": "b741814a2ba813ebc8a2c0bcc884fd75ef1090b3f9579d00f6a626aa2db8d200"
+        },
+        {
+          "name": "merges.txt",
+          "remote": "chatgpt-detector-roberta/merges.txt",
+          "size": 456356,
+          "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862"
+        },
+        {
+          "name": "pytorch_model.bin",
+          "remote": "chatgpt-detector-roberta/pytorch_model.bin",
+          "size": 498657517,
+          "sha256": "de2c7f8f590b0acd7866b18d5561b9d27e82d31a3dc24a8909658d2a8149ed94"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "remote": "chatgpt-detector-roberta/special_tokens_map.json",
+          "size": 280,
+          "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f"
+        },
+        {
+          "name": "tokenizer.json",
+          "remote": "chatgpt-detector-roberta/tokenizer.json",
+          "size": 2108689,
+          "sha256": "c0357d1e8e452c9889186ea0fb8556b467b27831f4fece84de608e17a42b0c2a"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "remote": "chatgpt-detector-roberta/tokenizer_config.json",
+          "size": 391,
+          "sha256": "3fa134526146aaf592251cf5efeef0d10f01e1dde948108ea576b37410d477db"
+        },
+        {
+          "name": "vocab.json",
+          "remote": "chatgpt-detector-roberta/vocab.json",
+          "size": 798293,
+          "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+        }
+      ]
+    },
+    {
+      "dir": "gpt2",
+      "source": "modelscope",
+      "repo": "openai-community/gpt2",
+      "files": [
+        {
+          "name": "config.json",
+          "remote": "config.json",
+          "size": 665,
+          "sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4"
+        },
+        {
+          "name": "generation_config.json",
+          "remote": "generation_config.json",
+          "size": 124,
+          "sha256": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b"
+        },
+        {
+          "name": "merges.txt",
+          "remote": "merges.txt",
+          "size": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "name": "model.safetensors",
+          "remote": "model.safetensors",
+          "size": 548105171,
+          "sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+        },
+        {
+          "name": "tokenizer.json",
+          "remote": "tokenizer.json",
+          "size": 1355256,
+          "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "remote": "tokenizer_config.json",
+          "size": 26,
+          "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+        },
+        {
+          "name": "vocab.json",
+          "remote": "vocab.json",
+          "size": 1042301,
+          "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+        }
+      ]
+    },
+    {
+      "dir": "distilgpt2",
+      "source": "modelscope",
+      "repo": "distilbert/distilgpt2",
+      "files": [
+        {
+          "name": "config.json",
+          "remote": "config.json",
+          "size": 762,
+          "sha256": "4ec5947c1d59fee6212cdf3b0ec1a53eac02092554c5ff0a733488cbd2c64f3a"
+        },
+        {
+          "name": "generation_config.json",
+          "remote": "generation_config.json",
+          "size": 124,
+          "sha256": "b90eadacf585a743a30ea51e8b5c88b8d282a2a34dc0c7e556d0987cdbd68805"
+        },
+        {
+          "name": "merges.txt",
+          "remote": "merges.txt",
+          "size": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "name": "model.safetensors",
+          "remote": "model.safetensors",
+          "size": 352824413,
+          "sha256": "e1ff18884359fe8beb795a5f414feb85a6ce3d929ad019c0d958c039d2b94a1b"
+        },
+        {
+          "name": "tokenizer.json",
+          "remote": "tokenizer.json",
+          "size": 1355256,
+          "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "remote": "tokenizer_config.json",
+          "size": 26,
+          "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+        },
+        {
+          "name": "vocab.json",
+          "remote": "vocab.json",
+          "size": 1042301,
+          "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+        }
+      ]
+    },
+    {
+      "dir": "t5-small",
+      "source": "modelscope",
+      "repo": "AI-ModelScope/t5-small",
+      "files": [
+        {
+          "name": "config.json",
+          "remote": "config.json",
+          "size": 1206,
+          "sha256": "530e25060e3a8d5f7b0fcf53bfea9f3601165161f3b1914676e98d97cf07bcf1"
+        },
+        {
+          "name": "generation_config.json",
+          "remote": "generation_config.json",
+          "size": 147,
+          "sha256": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a"
+        },
+        {
+          "name": "model.safetensors",
+          "remote": "model.safetensors",
+          "size": 242043056,
+          "sha256": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "remote": "special_tokens_map.json",
+          "size": 145,
+          "sha256": "c62874249f3523eaed6a8ea1d0b3a300ac767375bf8ed3bed890cbab93d07070"
+        },
+        {
+          "name": "spiece.model",
+          "remote": "spiece.model",
+          "size": 791656,
+          "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+        },
+        {
+          "name": "tokenizer.json",
+          "remote": "tokenizer.json",
+          "size": 1389353,
+          "sha256": "d2acde0d8d71dd30a711834b07781b9c89feaac33fd332f60507699282740066"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "remote": "tokenizer_config.json",
+          "size": 2324,
+          "sha256": "d1e7146101aa96282057f374aa9c3b260fba2109e5990edb1775d6efc70ffa3c"
+        }
+      ]
+    },
+    {
+      "dir": "MAGE",
+      "source": "hf-mirror",
+      "repo": "yaful/MAGE",
+      "files": [
+        {
+          "name": "config.json",
+          "remote": "config.json",
+          "size": 1079,
+          "sha256": "81eeb8706ba6150c1472434974882e5ec5daf6bf54977cff86fb66062f0d0ad2"
+        },
+        {
+          "name": "merges.txt",
+          "remote": "merges.txt",
+          "size": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "name": "pytorch_model.bin",
+          "remote": "pytorch_model.bin",
+          "size": 594735441,
+          "sha256": "faa61e5c1947367058280e5317b32fbf7b6335e7f4c12c34b4f34c83ad56b359"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "remote": "special_tokens_map.json",
+          "size": 280,
+          "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f"
+        },
+        {
+          "name": "tokenizer.json",
+          "remote": "tokenizer.json",
+          "size": 2108886,
+          "sha256": "5e158a6340357dc1ce64d776ac6618e6645909e28604d87619dd9c92a7e1a623"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "remote": "tokenizer_config.json",
+          "size": 382,
+          "sha256": "4e95efbbb4595f9a11496fe8b3bd2c0cdfab422ff990373d3799780ddc6e1e6c"
+        },
+        {
+          "name": "vocab.json",
+          "remote": "vocab.json",
+          "size": 798293,
+          "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+        }
+      ]
+    },
+    {
+      "dir": "RADAR-Vicuna-7B",
+      "source": "hf-mirror",
+      "repo": "TrustSafeAI/RADAR-Vicuna-7B",
+      "files": [
+        {
+          "name": "config.json",
+          "remote": "config.json",
+          "size": 498,
+          "sha256": "b0c3b797790df0d4e7cb9482091b77daa362d7f8f52929b43c651c94f76384e1"
+        },
+        {
+          "name": "merges.txt",
+          "remote": "merges.txt",
+          "size": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "name": "pytorch_model.bin",
+          "remote": "pytorch_model.bin",
+          "size": 1421627665,
+          "sha256": "4ea32c4a31b7004364df4fe672c5c763f3d5f32b7514aaeb2b5e47653bc89792"
+        },
+        {
+          "name": "tokenizer.json",
+          "remote": "tokenizer.json",
+          "size": 1355863,
+          "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e"
+        },
+        {
+          "name": "vocab.json",
+          "remote": "vocab.json",
+          "size": 898823,
+          "sha256": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+        }
+      ]
+    }
+  ]
+}
