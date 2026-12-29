@@ -97,6 +97,8 @@
 | --- | --- | --- |
 | ![ROC](figures/out/fig_roc.png) | ![heatmap](figures/out/fig_heatmap.png) | ![watermark](figures/out/fig_watermark_decay.png) |
 
+📄 **Word 实验报告**：[`report/ai-text-detection-study_report.docx`](report/ai-text-detection-study_report.docx)（包含实验脚本、对照测试数据、对比图表、风险与伦理分析、参考文献；由 `python3 tools/build_report_docx.py` 从仓库数据自动生成，更新数据后重新运行即可同步）。
+
 全部 6 张真实图表（`figures/out/fig_*.png`）均由独立脚本生成：`fig_roc.py`、`fig_scores.py`、`fig_metrics.py`、`fig_heatmap.py`、`fig_evade_bar.py`、`fig_watermark_decay.py`；`data/demo/` 下另有 6 张合成数据图用于管线自测。
 
 ---
@@ -123,8 +125,9 @@
 ├── figures/                                  # 6 个图表脚本 + 输出（真实 + demo）
 ├── tools/
 │   ├── download_models.py                    # 权重下载与 SHA-256 校验（清单 models_manifest.json）
+│   ├── build_report_docx.py                  # 生成 Word 实验报告（从仓库数据自动汇总）
 │   └── deai_tool/                            # 「去 AI 味」写作教学 CLI（内置 AI 使用声明）
-└── report/                                   # 缺陷归因 / 教师端研判流程 / 伦理报告 / 替代方案登记
+└── report/                                   # 缺陷归因 / 教师端研判流程 / 伦理报告 / 替代方案登记 / Word 实验报告（.docx）
 ```
 
 ---
