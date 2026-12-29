@@ -1,0 +1,9 @@
+Additional notices (see LICENSE for the MIT license of the code)
+
+- Data files under data/ derived from the HC3 dataset (Hello-SimpleAI) follow
+  CC-BY-SA or stricter source licenses; see data/SOURCES.md before redistribution.
+- Model weights (GPT-2, distilgpt2, t5-small, RoBERTa-based detectors, RADAR-Vicuna-7B,
+  MAGE) are NOT distributed in this repository. Download them with
+  tools/download_models.py (manifest: tools/models_manifest.json) and comply with
+  their original licenses (RADAR-Vicuna-7B is non-commercial, inherited from Vicuna-7B v1.1;
+  MAGE is Apache-2.0; others follow their original licenses).

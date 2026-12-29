@@ -11,7 +11,7 @@
 | S4 缺陷归因分析 | G4 | 通过 | 2026-12-29 | report/flaw_analysis.md + data/false_positive_cases.csv（22 条）+ data/literature_benchmarks.md + references.bib | G4-1：8 检测器越阈人类文本 22 条（26 次），wiki_qa 11 + medicine_qa 4 + finance_qa 1（73%），另有 open_qa 4，逐条分数与归因；G4-2：漏报归因覆盖 8 检测器（unicode 真实数据）＋改写类按检测器类别归因（文献，见 §2/§3，替代 S-05），§1.5 给出 DetectGPT-lite 黑盒失配的原理层归因；G4-3：每条结论引用数据文件或文献编号，文献误引已修正（arXiv:2412.05139 不含 OpenAI RoBERTa）并新增 [tufts2024practical]/[cheng2025adversarial]；残余：含 GPT-4 文本的误报案例待扩充 |
 | S5 工具与研判流程 | G5 | 通过 | 2026-12-28 | tools/deai_tool/deai.py（真实运行验证）+ report/judgment_workflow.md | CLI 原型可运行（ChatGPT/人类样本判读均正确）；AI 使用声明固定输出（G5-2）；五级证据链 + 分级判定 + 硬性规则完整 |
 | S6 风险伦理报告 | G6 | 通过 | 2026-12-28 | report/ethics_report.md | 六大主题全覆盖，每条论述标注 [真实]/[文献] 来源；结论含 6 条可执行建议与技术边界声明 |
-| S7 开源仓库交付 | G7 | 通过 | 2026-12-29 | 公开仓库 https://github.com/YYX1000/ai-text-detection-study ；README（双语+结果摘要+图表）、LICENSE（MIT，© 2026 YYX1000 and contributors）、run_all.sh 自测链验证通过、图表脚本一一对应、tools/download_models.py + models_manifest.json | G7-1~5 满足（自测链一键复现、图表脚本一一对应、数据许可与来源标注完整、README 双语含真实结果与复现步骤、MIT 协议与作者署名就位）；已推送 GitHub 公开仓库（main 分支）；.gitignore 排除 models/、.venv/、data/raw/all.jsonl |
+| S7 开源仓库交付 | G7 | 通过 | 2026-12-29 | 公开仓库 https://github.com/YYX1000/ai-text-detection-study ；README（双语+结果摘要+图表）、LICENSE（纯 MIT 文本，© 2026 YYX1000 and contributors；数据/权重附加声明在 NOTICE）、run_all.sh 自测链验证通过、图表脚本一一对应、tools/download_models.py + models_manifest.json | G7-1~5 满足（自测链一键复现、图表脚本一一对应、数据许可与来源标注完整、README 双语含真实结果与复现步骤、MIT 协议与作者署名就位）；已推送 GitHub 公开仓库（main 分支）；.gitignore 排除 models/、.venv/、data/raw/all.jsonl |
 
 状态取值：`未开始` / `进行中` / `通过` / `有条件通过`（仅限非硬性项，须记录风险与补偿措施）
 

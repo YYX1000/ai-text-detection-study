@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Additional notices:
-
-- Data files under data/ derived from the HC3 dataset (Hello-SimpleAI) follow
-  CC-BY-SA or stricter source licenses; see data/SOURCES.md before redistribution.
-- Model weights (GPT-2) are NOT distributed in this repository; download them
-  per survey/smoke_test.md and comply with their original licenses.
