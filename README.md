@@ -216,7 +216,7 @@ python3 tools/deai_tool/deai.py --demo-human
 
 ## 数据与许可 / Data & licenses
 
-- **代码**：MIT（见 [`LICENSE`](LICENSE)）
+- **代码**：MIT（见 [`LICENSE`](LICENSE)；数据/权重附加声明见 [`NOTICE`](NOTICE)）
 - **HC3 英文版样本**（Hello-SimpleAI）：CC-BY-SA 及更严格源协议；本项目仅分发抽样子集（920 条），**不重新分发 73 MB 原始全集**（`data/raw/all.jsonl` 已被 `.gitignore` 排除，获取方式见 [`data/SOURCES.md`](data/SOURCES.md)）；finance 域源数据 License 标注 Unknown，发布前需确认
 - **模型权重**：不随仓库分发（`models/` 已 `.gitignore`），通过 `tools/download_models.py` 从 ModelScope / hf-mirror 下载并按 `tools/models_manifest.json` 校验 SHA-256；注意 RADAR-Vicuna-7B 为非商用许可（继承 Vicuna-7B v1.1），MAGE 为 Apache-2.0，GPT-2 / distilgpt2 / t5-small 按其原始许可使用
 
