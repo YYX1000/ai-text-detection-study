@@ -44,18 +44,11 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt   # 本地跑检测器前执行
 ```
 
-## 5. 发布开源仓库（S7 · G7 剩余动作，需 GitHub 账号）
+## 5. 发布开源仓库（S7 · G7）——已完成（2026-12-29）
 
-> 2026-12-29 更新：本地 `git init` + 首次提交已完成（`main` 分支；`.gitignore` 已排除 `models/`、`.venv/` 与 `data/raw/all.jsonl` 原始全集）。只需补做远程推送：
-
-```bash
-cd ai-text-detection-study
-git remote add origin https://github.com/<你的用户名>/ai-text-detection-study.git
-git push -u origin main
-# 建议发布后：GitHub 页面勾选 About 栏的 License(MIT) 与 Topic（ai-detection / academic-integrity）
-```
-
-仓库已达到发布状态：双语 README、LICENSE、一键自测链、权重清单与校验脚本、全部实验数据与图表在包内。
+> 已通过项目成员的 GitHub 账号 `YYX1000` 推送公开仓库：https://github.com/YYX1000/ai-text-detection-study （`main` 分支；`.gitignore` 排除 `models/`、`.venv/` 与 `data/raw/all.jsonl` 原始全集）。
+>
+> 后续更新只需：`git add -A && git commit -m "..." && git push`。
 
 
 > （注：文档部分内容可能由 AI 生成）

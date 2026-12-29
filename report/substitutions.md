@@ -14,7 +14,7 @@
 | S-06 | 水印"改写强度"衰减曲线（≥3 级改写强度，G3-5） | 需要 LLM 改写（同 S-05） | 真实产出 4 级水印占比混排衰减曲线（原文/75%/50%/25%：TPR 100/100/90/5%，人类误报 0/20）；`run_watermark_experiment.py --synthetic` 的改写强度模拟仅用于管线与图脚本验证（输出在 `data/demo/`，已标注不作为结论）；文献对照（改写后 AUC 降 0.05–0.15、约 600 token 恢复 >0.9） | `data/watermark_decay.csv`、`figures/out/fig_watermark_decay.png`、`data/demo/watermark_decay_demo.csv`、`data/literature_benchmarks.md` §3 | 真实改写强度下的水印衰减曲线未产出；现有曲线是混排强度而非改写强度 |
 | S-07 | 人工轻度润色（第 6 种规避手段，human_polish） | 需要真人润色并记录撰写者/耗时 | 保留操作规程（强度分级 + 记录要求）与绕过成本分析中的定性说明；不做数值实测，登记为剩余工作 | `src/evaders/human_polish.md`、`report/flaw_analysis.md` §3 | 人工润色成本与效果无本项目数据 |
 | S-08 | 多模型切片与人工手写人类对照文本（G1 扩展项，非 G1 硬性） | 需 API 生成多模型文本 + 4 文体×6 题真人撰写 | 未替代：样本库仍为单一模型 `chatgpt-gpt-3.5` vs HC3 人类（920 条）；模板与脚手架（`config/prompt_templates.json`、`src/generate_ai_samples.py`）就绪，登记为剩余待办 | `data/SOURCES.md`、`config/prompt_templates.json`、`LOCAL_TASKS.md` §2–3 | 结论只覆盖 ChatGPT-3.5 时代文本与 HC3 人类文本，不含 GPT-4/Claude/Qwen 切片 |
-| S-09 | GitHub 发布（G7） | 需要项目成员的 GitHub 账号与远程仓库 | 完成本地 `git init` + 首次提交（`.gitignore` 排除 `models/`、`.venv/` 与 `data/raw/all.jsonl` 原始全集）；推送步骤保留在 `LOCAL_TASKS.md` §5 | 本地 git 历史、`.gitignore`、`LOCAL_TASKS.md` §5 | 尚未推送远程；LICENSE 作者仍为 contributors 占位 |
+| S-09 | GitHub 发布（G7） | 需要项目成员的 GitHub 账号与远程仓库 | **已解除（2026-12-29）**：使用项目成员 GitHub 账号 `YYX1000` 推送公开仓库 https://github.com/YYX1000/ai-text-detection-study （main 分支；`.gitignore` 排除 `models/`、`.venv/` 与 `data/raw/all.jsonl` 原始全集）；LICENSE 署名更新为 © 2026 YYX1000 and ai-text-detection-study contributors | GitHub 仓库、本地 git 历史、LICENSE | 无（已真实发布） |
 
 ## 替代方案的边界声明
 

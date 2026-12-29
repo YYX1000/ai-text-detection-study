@@ -11,7 +11,7 @@
 | S4 缺陷归因分析 | G4 | 通过 | 2026-12-29 | report/flaw_analysis.md + data/false_positive_cases.csv（22 条）+ data/literature_benchmarks.md + references.bib | G4-1：8 检测器越阈人类文本 22 条（26 次），wiki_qa 11 + medicine_qa 4 + finance_qa 1（73%），另有 open_qa 4，逐条分数与归因；G4-2：漏报归因覆盖 8 检测器（unicode 真实数据）＋改写类按检测器类别归因（文献，见 §2/§3，替代 S-05），§1.5 给出 DetectGPT-lite 黑盒失配的原理层归因；G4-3：每条结论引用数据文件或文献编号，文献误引已修正（arXiv:2412.05139 不含 OpenAI RoBERTa）并新增 [tufts2024practical]/[cheng2025adversarial]；残余：含 GPT-4 文本的误报案例待扩充 |
 | S5 工具与研判流程 | G5 | 通过 | 2026-12-28 | tools/deai_tool/deai.py（真实运行验证）+ report/judgment_workflow.md | CLI 原型可运行（ChatGPT/人类样本判读均正确）；AI 使用声明固定输出（G5-2）；五级证据链 + 分级判定 + 硬性规则完整 |
 | S6 风险伦理报告 | G6 | 通过 | 2026-12-28 | report/ethics_report.md | 六大主题全覆盖，每条论述标注 [真实]/[文献] 来源；结论含 6 条可执行建议与技术边界声明 |
-| S7 开源仓库交付 | G7 | 有条件通过 | 2026-12-29 | README（双语+结果摘要）、LICENSE、run_all.sh 自测链验证通过、图表脚本一一对应、tools/download_models.py + models_manifest.json、本地 git 仓库（首次提交） | G7-1~4 满足（自测链一键复现、License 双层标注、README 双语含真实结果、权重清单可校验）；本地 git init + 首次提交已完成（.gitignore 排除 models/、.venv/、data/raw/all.jsonl）；剩余：用 GitHub 账号推送远程（LOCAL_TASKS.md §5，S-09） |
+| S7 开源仓库交付 | G7 | 通过 | 2026-12-29 | 公开仓库 https://github.com/YYX1000/ai-text-detection-study ；README（双语+结果摘要+图表）、LICENSE（MIT，© 2026 YYX1000 and contributors）、run_all.sh 自测链验证通过、图表脚本一一对应、tools/download_models.py + models_manifest.json | G7-1~5 满足（自测链一键复现、图表脚本一一对应、数据许可与来源标注完整、README 双语含真实结果与复现步骤、MIT 协议与作者署名就位）；已推送 GitHub 公开仓库（main 分支）；.gitignore 排除 models/、.venv/、data/raw/all.jsonl |
 
 状态取值：`未开始` / `进行中` / `通过` / `有条件通过`（仅限非硬性项，须记录风险与补偿措施）
 
@@ -23,14 +23,14 @@
 | 第 2 周末 | 全量检测数据 + 基础图表完成 | 30 分部分 | ☑（8 检测器 × 744 条全量 + ROC/分数/指标图） |
 | 第 3 周末 | 规避矩阵数据 + 热力图 + 水印衰减曲线 | 30 分部分 | ☑（unicode×8 矩阵 + 热力图 + 水印混排衰减曲线；改写类手段待 API） |
 | 第 4 周末 | 流程图 + 工具原型 + 伦理报告初稿 | 40 分部分 | ☑（report/judgment_workflow.md + tools/deai_tool + report/ethics_report.md） |
-| 第 5 周末 | 开源仓库发布 | +10 分 | ☐（本地 git 已提交；待 GitHub 账号推送，S-09） |
+| 第 5 周末 | 开源仓库发布 | +10 分 | ☑（2026-12-29 已推送 https://github.com/YYX1000/ai-text-detection-study ） |
 
 ## 有条件通过登记
 
 | 日期 | 门禁 | 未过项 | 风险 | 补偿措施 | 复查计划 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-29 | G3 | 4 种 API 改写手段未实测（S-05）；水印改写强度衰减未跑（S-06）；人工润色仅规程（S-07） | 改写鲁棒性结论仅有文献依据；SBERT ≥0.7 过滤未在真实改写上检验保留率 | 代码全部就绪（配好 `OPENAI_*` 即可运行）；按 `data/literature_benchmarks.md` 文献公开数据对照并逐条标注出处；替代登记见 `report/substitutions.md` | 有 API 环境后执行 `run_all.sh` S3 命令补跑、替换替代项并更新 G3 |
-| 2026-12-29 | G7 | 未推送 GitHub 远程（S-09）；官方 Binoculars / SynthID-Text 未实测（S-01/S-02，已在 G0 替代收口） | 发布依赖项目成员账号；文献数值非本项目实测 | 本地 git 首次提交完成；权重下载与校验脚本 `tools/download_models.py` + 清单；文献数值逐条标注出处 | 项目成员执行 `LOCAL_TASKS.md` §5 发布步骤 |
+| 2026-12-29 | G7 | ~~未推送 GitHub 远程~~ → 2026-12-29 已推送公开仓库；官方 Binoculars / SynthID-Text 未实测（S-01/S-02，已在 G0 替代收口） | 文献数值非本项目实测 | 已发布公开仓库 https://github.com/YYX1000/ai-text-detection-study ；文献数值逐条标注出处 | 有 GPU/Linux 环境时补跑替代项并替换登记 |
 
 ## 替代方案登记（摘要，全文见 `report/substitutions.md`）
 
@@ -44,6 +44,6 @@
 | S-06 | 水印改写强度衰减曲线 | 4 级混排衰减真实曲线 + `--synthetic` 管线验证（demo）+ 文献 | 改写强度曲线未产出 |
 | S-07 | 人工润色 | 操作规程 + 定性成本说明 | 无数值实测 |
 | S-08 | 多模型切片 / 人工对照文本 | 未替代（登记为扩展待办，脚手架就绪） | 结论仅覆盖 ChatGPT-3.5 vs HC3 人类 |
-| S-09 | GitHub 发布 | 本地 git init + 首次提交 | 未推送远程 |
+| S-09 | GitHub 发布 | **已解除**：2026-12-29 推送至 https://github.com/YYX1000/ai-text-detection-study （公开仓库，main 分支） | — |
 
 > （注：文档部分内容可能由 AI 生成）
