@@ -1,4 +1,4 @@
-"""生成 Word 实验报告：report/ai-text-detection-study_report.docx
+"""生成 Word 实验报告：report/ai-text-detection-study_report.docx（按论文格式排版）
 
 内容结构（全部从仓库内真实数据/源码读取，重新运行即可同步更新）：
   1. 概述与方法口径（样本库、检测器、评估口径）
@@ -9,6 +9,7 @@
   6. 参考文献（references.bib 16 条，带编号）
   附录：门禁状态、替代方案与残余风险、数据/脚本索引
 
+论文格式：作业名称=小三黑体；目录=小四宋体、固定行距 20 磅、三级目录（Word TOC 域）；一级标题=四号黑体/段前段后 0.5 行、二级=小四宋体加粗、三级=五号宋体加粗（首行缩进 2 字符）；正文=五号宋体、单倍行距、首行缩进 2 字符；英文/数字=Times New Roman；图表标题=居中五号宋体。
 依赖：python-docx（pip install python-docx），纯标准库解析数据。
 用法：python3 tools/build_report_docx.py [--output report/ai-text-detection-study_report.docx]
 """
@@ -21,8 +22,9 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.section import WD_ORIENT
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_LINE_SPACING
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Inches, Pt, RGBColor
@@ -31,8 +33,14 @@ ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "figures" / "out"
 
 BODY_FONT_CN = "宋体"
-HEAD_FONT_CN = "微软雅黑"
+HEAD_FONT_CN = "黑体"
 CODE_FONT = "Consolas"
+FONT_EN = "Times New Roman"
+# 论文字号：小三=15pt，四号=14pt，小四=12pt，五号=10.5pt
+SZ_XIAOSAN = 15
+SZ_SIHAO = 14
+SZ_XIAOSI = 12
+SZ_WUHAO = 10.5
 DARK_BLUE = RGBColor(0x1F, 0x3A, 0x5F)
 GRAY = RGBColor(0x59, 0x59, 0x59)
 RED = RGBColor(0xB0, 0x2A, 0x2A)
@@ -79,30 +87,127 @@ def add_header_text(section, text):
     p = section.header.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     r = p.add_run(text)
-    r.font.size = Pt(8); r.font.color.rgb = GRAY; r.italic = True
+    r.font.size = Pt(8); r.font.color.rgb = GRAY
+
+
+def _set_style_fonts(style, east_asia, ascii_font=FONT_EN):
+    """样式字体：西文 Times New Roman，中文 east_asia。"""
+    style.font.name = ascii_font
+    rPr = style.element.get_or_add_rPr()
+    rfonts = rPr.find(qn("w:rFonts"))
+    if rfonts is None:
+        rfonts = OxmlElement("w:rFonts"); rPr.append(rfonts)
+    rfonts.set(qn("w:ascii"), ascii_font)
+    rfonts.set(qn("w:hAnsi"), ascii_font)
+    rfonts.set(qn("w:cs"), ascii_font)
+    rfonts.set(qn("w:eastAsia"), east_asia)
+
+
+def _set_chars_first_line_indent(p, chars=200, font_pt=10.5):
+    """首行缩进 2 字符：同时写 w:firstLineChars（中文字符数×100）与 w:firstLine（缇）。"""
+    p.paragraph_format.first_line_indent = Pt(font_pt * 2)
+    ind = p._p.get_or_add_pPr().find(qn("w:ind"))
+    if ind is not None:
+        ind.set(qn("w:firstLineChars"), str(chars))
+
+
+def _configure_heading(h, east_asia, size_pt, bold, before_lines, after_lines, first_line=False):
+    """论文格式标题：左对齐、单倍行距、段前段后以「行」为单位设定。"""
+    _set_style_fonts(h, east_asia, FONT_EN)
+    h.font.size = Pt(size_pt); h.font.bold = bold
+    h.font.color.rgb = RGBColor(0, 0, 0)
+    pf = h.paragraph_format
+    pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    pf.line_spacing = 1.0
+    before_pt = 0.5 * size_pt if before_lines else 0.0
+    after_pt = 0.5 * size_pt if after_lines else 0.0
+    pf.space_before = Pt(before_pt); pf.space_after = Pt(after_pt)
+    sp = h.element.get_or_add_pPr().find(qn("w:spacing"))
+    if sp is not None:  # 段前/段后 0.5 行（Word 的 *Lines 属性，百分之一行）
+        sp.set(qn("w:beforeLines"), str(before_lines))
+        sp.set(qn("w:afterLines"), str(after_lines))
+    if first_line:
+        if h.element.get_or_add_pPr().find(qn("w:ind")) is None:
+            h.paragraph_format.first_line_indent = Pt(size_pt * 2)
+        ind = h.element.get_or_add_pPr().find(qn("w:ind"))
+        if ind is not None:
+            ind.set(qn("w:firstLineChars"), "200")
+
+
+def add_toc_field(doc, levels="1-3"):
+    r"""插入 Word 三级目录域（TOC \o "1-3"），打开文档时由 Word 自动更新。"""
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    pf.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+    pf.line_spacing = Pt(20)  # 固定行距 20 磅
+    run = p.add_run()
+    b = OxmlElement("w:fldChar"); b.set(qn("w:fldCharType"), "begin"); b.set(qn("w:dirty"), "true")
+    instr = OxmlElement("w:instrText"); instr.set(qn("xml:space"), "preserve")
+    instr.text = f' TOC \\o "{levels}" \\h \\z \\u '
+    sep = OxmlElement("w:fldChar"); sep.set(qn("w:fldCharType"), "separate")
+    t = OxmlElement("w:t")
+    t.text = "（目录域：打开文档后若未自动生成，请在此处右键 → 更新域 / Update Field 生成三级目录）"
+    e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), "end")
+    for el in (b, instr, sep, t, e):
+        run._r.append(el)
+    return p
+
+
+def _enable_update_fields(doc):
+    settings = doc.settings.element
+    uf = settings.find(qn("w:updateFields"))
+    if uf is None:
+        uf = OxmlElement("w:updateFields"); settings.append(uf)
+    uf.set(qn("w:val"), "true")
 
 
 def setup_styles(doc):
-    st = doc.styles["Normal"]
-    st.font.size = Pt(10.5)
-    set_cn_font(st, BODY_FONT_CN, "Calibri")
-    st.paragraph_format.space_after = Pt(4)
-    st.paragraph_format.line_spacing = 1.25
-    for name, size in (("Heading 1", 16), ("Heading 2", 13), ("Heading 3", 11.5)):
-        h = doc.styles[name]
-        h.font.size = Pt(size); h.font.bold = True; h.font.color.rgb = DARK_BLUE
-        set_cn_font(h, HEAD_FONT_CN, "Calibri")
-        h.paragraph_format.space_before = Pt(12 if name == "Heading 1" else 8)
-        h.paragraph_format.space_after = Pt(4)
+    """按论文格式设置样式：
+    一级标题=中文四号黑体，二级=小四宋体加粗，三级=五号宋体加粗（首行缩进2字符）；
+    正文=五号宋体，单倍行距；目录=小四宋体、固定行距 20 磅（三级）。英文一律 Times New Roman。"""
+    normal = doc.styles["Normal"]
+    normal.font.size = Pt(SZ_WUHAO)
+    _set_style_fonts(normal, BODY_FONT_CN, FONT_EN)
+    npf = normal.paragraph_format
+    npf.space_before = Pt(0); npf.space_after = Pt(0)
+    npf.line_spacing = 1.0
+    npf.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
+    _configure_heading(doc.styles["Heading 1"], HEAD_FONT_CN, SZ_SIHAO, bold=False,
+                       before_lines=50, after_lines=50, first_line=False)
+    _configure_heading(doc.styles["Heading 2"], BODY_FONT_CN, SZ_XIAOSI, bold=True,
+                       before_lines=0, after_lines=0, first_line=False)
+    _configure_heading(doc.styles["Heading 3"], BODY_FONT_CN, SZ_WUHAO, bold=True,
+                       before_lines=0, after_lines=0, first_line=True)
+
+    # 目录条目：小四宋体，行距固定 20 磅，三级
+    for lvl, indent_cm in ((1, 0.0), (2, 0.5), (3, 1.0)):
+        name = f"TOC {lvl}"
+        try:
+            st = doc.styles[name]
+        except KeyError:
+            st = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+            st.base_style = doc.styles["Normal"]
+        _set_style_fonts(st, BODY_FONT_CN, FONT_EN)
+        st.font.size = Pt(SZ_XIAOSI); st.font.bold = False; st.font.color.rgb = RGBColor(0, 0, 0)
+        pf = st.paragraph_format
+        pf.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+        pf.line_spacing = Pt(20)
+        pf.space_before = Pt(0); pf.space_after = Pt(0)
+        pf.left_indent = Cm(indent_cm)
 
 
 # --------------------------------------------------------------------------- 段落 / 表格 / 图片 / 代码
 
 def para(doc, text="", bold=False, italic=False, size=None, color=None, align=None,
-         style=None, space_after=None):
+         style=None, space_after=None, indent=True):
+    """正文段落：五号宋体（英文 Times New Roman）、单倍行距、首行缩进 2 字符（indent=False 可关闭）。"""
     p = doc.add_paragraph(style=style) if style else doc.add_paragraph()
     if align is not None:
         p.alignment = align
+    p.paragraph_format.line_spacing = 1.0
+    if indent:
+        _set_chars_first_line_indent(p, 200, SZ_WUHAO)
     if text:
         add_rich_runs(p, text, base_bold=bold, base_italic=italic, size=size, color=color)
     if space_after is not None:
@@ -193,12 +298,16 @@ def table(doc, header, rows, widths=None, font_size=8.5, header_fill="1F3A5F", a
 
 
 def caption(doc, text):
+    """图表标题：居中、五号宋体（英文 Times New Roman）、不缩进。"""
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.line_spacing = 1.0
+    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_after = Pt(6)
     r = p.add_run(text)
-    r.italic = True; r.font.size = Pt(8.5); r.font.color.rgb = GRAY
-    set_cn_font(r, BODY_FONT_CN, "Calibri")
-    p.paragraph_format.space_after = Pt(8)
+    r.bold = False; r.italic = False
+    r.font.size = Pt(SZ_WUHAO); r.font.color.rgb = RGBColor(0, 0, 0)
+    set_cn_font(r, BODY_FONT_CN, FONT_EN)
     return p
 
 
@@ -442,59 +551,34 @@ def build(out_path):
     add_header_text(sec, "ai-text-detection-study · 实验报告 · 2026-12-29")
     add_page_number_footer(sec)
 
-    # ======================= 封面
-    for _ in range(5):
-        doc.add_paragraph()
-    t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = t.add_run("开源文本 AI 检测与「去 AI 味」规避对照实验")
-    r.bold = True; r.font.size = Pt(24); r.font.color.rgb = DARK_BLUE; set_cn_font(r, HEAD_FONT_CN)
-    st = doc.add_paragraph(); st.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = st.add_run("Open-source AI-text detectors, evasion experiments, and a teaching-oriented de-AI-flavor tool")
-    r.italic = True; r.font.size = Pt(11); r.font.color.rgb = GRAY
-    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("实 验 报 告"); r.bold = True; r.font.size = Pt(18); r.font.color.rgb = DARK_BLUE
-    p2 = doc.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p2.add_run("实验脚本 · 对照测试数据 · 对比图表 · 风险与伦理分析 · 参考文献")
-    r.font.size = Pt(11); r.font.color.rgb = GRAY
-    doc.add_paragraph(); doc.add_paragraph()
-    for line in [
-        "仓库地址：https://github.com/YYX1000/ai-text-detection-study",
-        "代码许可：MIT（见 LICENSE；数据/权重附加声明见 NOTICE）",
-        "数据许可：HC3 抽样子集遵循 CC-BY-SA 及更严格源协议（见 data/SOURCES.md）",
-        "报告日期：2026-12-29",
-    ]:
-        pp = doc.add_paragraph(); pp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        rr = pp.add_run(line); rr.font.size = Pt(10.5); rr.font.color.rgb = GRAY
-    doc.add_paragraph()
-    callout(doc, "核心结论：",
-            "检测结果只能作为启动进一步核查的线索，**不能直接认定作弊**。任何检测器分数都只是弱信号，"
-            "必须进入五级证据链研判流程（report/judgment_workflow.md）与伦理边界约束（report/ethics_report.md）。")
+    # ======================= 作业名称（小三黑体）+ 核心结论 + 目录（三级目录，小四宋体、固定行距 20 磅）
+    title_p = doc.add_paragraph(); title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title_p.paragraph_format.space_before = Pt(6); title_p.paragraph_format.space_after = Pt(8)
+    title_p.paragraph_format.line_spacing = 1.0
+    r = title_p.add_run("开源文本 AI 检测与「去 AI 味」规避对照实验")
+    r.bold = True; r.font.size = Pt(SZ_XIAOSAN); r.font.color.rgb = RGBColor(0, 0, 0)
+    set_cn_font(r, HEAD_FONT_CN, FONT_EN)   # 小三黑体
+    sub = doc.add_paragraph(); sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    sub.paragraph_format.space_after = Pt(2); sub.paragraph_format.line_spacing = 1.0
+    r = sub.add_run("实验报告：实验脚本 · 对照测试数据 · 对比图表 · 风险与伦理分析 · 参考文献")
+    r.font.size = Pt(SZ_WUHAO); set_cn_font(r, BODY_FONT_CN, FONT_EN)
+    meta = doc.add_paragraph(); meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    meta.paragraph_format.space_after = Pt(8); meta.paragraph_format.line_spacing = 1.0
+    r = meta.add_run("仓库：https://github.com/YYX1000/ai-text-detection-study    日期：2026-12-29")
+    r.font.size = Pt(SZ_WUHAO); set_cn_font(r, BODY_FONT_CN, FONT_EN)
+    para(doc, "**核心结论**：检测结果只能作为启动进一步核查的线索，**不能直接认定作弊**。任何检测器分数都只是弱信号，"
+              "必须进入五级证据链研判流程（report/judgment_workflow.md）与伦理边界约束（report/ethics_report.md）。")
+    para(doc, "代码许可为 MIT（见 LICENSE，数据/权重附加声明见 NOTICE）；HC3 抽样子集遵循 CC-BY-SA 及更严格源协议"
+              "（见 data/SOURCES.md）；模型权重不随仓库分发，经 tools/download_models.py 下载并校验 SHA-256。")
     page_break(doc)
 
-    # ======================= 目录
-    doc.add_heading("目录", level=1)
-    toc = [
-        ("1  概述与方法口径", ["1.1 项目简介", "1.2 数据与样本库", "1.3 检测器清单与运行状态", "1.4 评估与校准口径"]),
-        ("2  实验脚本", ["2.1 脚本清单", "2.2 复现命令", "2.3 核心实现片段"]),
-        ("3  对照测试数据", ["3.1 基础检测总体结果", "3.2 分文体与分长度切片", "3.3 误报案例（22 条）",
-                       "3.4 Unicode 结构性规避矩阵", "3.5 水印混排衰减", "3.6 校准阈值与稳定性记录",
-                       "3.7 文献对照数据（未实测项）"]),
-        ("4  对比图表", ["图 1 ROC 曲线", "图 2 分数分布", "图 3 指标柱状图", "图 4 规避削弱热力图",
-                    "图 5 规避前后 TPR", "图 6 水印衰减曲线"]),
-        ("5  风险与伦理分析报告", ["5.1 误报代价的不对称性", "5.2 系统性偏差", "5.3 对抗性军备竞赛",
-                          "5.4 隐私与合规", "5.5 双重用途边界", "5.6 结论与可执行建议"]),
-        ("6  参考文献", []),
-        ("附录 A  门禁状态（G0–G7）", []),
-        ("附录 B  替代方案与残余风险（S-01 ~ S-09）", []),
-        ("附录 C  数据与脚本索引", []),
-    ]
-    for main, subs in toc:
-        p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(1)
-        r = p.add_run(main); r.bold = True; r.font.size = Pt(11); set_cn_font(r, HEAD_FONT_CN)
-        for s in subs:
-            pp = doc.add_paragraph(); pp.paragraph_format.left_indent = Cm(0.8)
-            pp.paragraph_format.space_after = Pt(0)
-            rr = pp.add_run(s); rr.font.size = Pt(9.5); rr.font.color.rgb = GRAY
+    # 目录：标题（四号黑体居中，非 Heading 样式，避免自身进入目录）+ 三级目录域
+    # （目录条目为小四宋体、固定行距 20 磅；TOC 1/2/3 样式已在 setup_styles 定义）
+    hp = doc.add_paragraph(); hp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    hp.paragraph_format.line_spacing = 1.0; hp.paragraph_format.space_after = Pt(6)
+    r = hp.add_run("目　　录")
+    r.bold = False; r.font.size = Pt(SZ_SIHAO); set_cn_font(r, HEAD_FONT_CN, FONT_EN)
+    add_toc_field(doc, levels="1-3")
     page_break(doc)
 
     # ======================= 1 概述
@@ -849,6 +933,7 @@ python3 tools/deai_tool/deai.py --demo""")
     r = p.add_run("（注：文档部分内容可能由 AI 生成；本报告由 tools/build_report_docx.py 自动生成于 2026-12-29）")
     r.font.size = Pt(8); r.font.color.rgb = GRAY; r.italic = True
 
+    _enable_update_fields(doc)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
